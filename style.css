@@ -70,6 +70,8 @@ h1 em { color: var(--mal); font-weight: 400; }
   max-width: 34rem;
 }
 
+.lede + .lede { margin-top: 1rem; }
+
 /* ── Sections ── */
 
 section { position: relative; padding: 4.5rem 0 1rem; scroll-margin-top: 1rem; }
