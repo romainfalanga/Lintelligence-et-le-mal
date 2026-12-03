@@ -7,13 +7,13 @@
   var state = { v: '1', c: '1' };
   var cases = {
     '11': ['ok', "C'est de l'intelligence.",
-      "Je pars de choses vraies et je les relie bien. Ce que j'en tire tient debout."],
+      "Des informations justes, reliées avec justesse : la pensée qui en sort est fiable."],
     '01': ['ko', "Ce n'est pas de l'intelligence.",
-      "Je raisonne très bien, mais sur du faux. Un bon raisonnement ne corrige pas ce qu'on lui donne au départ."],
+      "Le raisonnement est rigoureux, mais il s'exerce sur des informations fausses. Il mène donc, logiquement, à des conclusions fausses."],
     '10': ['ko', "Ce n'est pas de l'intelligence.",
-      "Je sais beaucoup de choses justes, mais je les relie mal. C'est de la culture, pas encore de l'intelligence."],
+      "Le savoir est exact, mais mal relié. Il reste à l'état de culture et ne produit pas de pensée nouvelle."],
     '00': ['ko', "Ce n'est pas de l'intelligence.",
-      "Ni le stock ni la manière de s'en servir ne sont bons. Il n'y a rien sur quoi s'appuyer."]
+      "Des informations fausses, mal reliées : rien de fiable ne peut en sortir."]
   };
 
   function render() {
