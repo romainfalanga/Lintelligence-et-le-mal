@@ -33,18 +33,14 @@ body {
 
 .masthead { padding: 1.5rem 0 3.5rem; border-bottom: 1px solid var(--ink); }
 
-.toc {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1.75rem;
-  font-size: 0.875rem;
-  padding-bottom: 1.25rem;
-  margin-bottom: clamp(3rem, 12vh, 7rem);
+.site-name {
+  margin: 0 0 clamp(2.5rem, 10vh, 6rem);
+  padding-bottom: 1.1rem;
   border-bottom: 1px solid var(--rule);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
 }
-.toc a { color: var(--ink-2); text-decoration: none; }
-.toc a:hover, .toc a:focus-visible { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
-.toc span { font-style: italic; margin-right: 0.35em; color: var(--ink); }
 
 .kicker {
   margin: 0 0 1rem;
