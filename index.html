@@ -81,23 +81,24 @@
     </p>
 
     <p>
-      Le schéma ci-dessous permet de le vérifier. Chaque point est une variable. Touchez-en
-      deux pour les relier&nbsp;: une idée nouvelle apparaît.
+      Le schéma ci-dessous permet de le vérifier. Chaque point noir est une variable.
+      Touchez-en deux pour les relier&nbsp;: une idée nouvelle apparaît. Cette idée devient à
+      son tour une variable, que vous pouvez relier aux autres.
     </p>
 
     <figure class="fig" id="fig-reseau">
-      <svg viewBox="0 0 520 320" role="img" aria-label="Six variables disposées en cercle, à relier deux à deux pour créer des idées nouvelles."></svg>
+      <svg viewBox="0 0 520 340" role="img" aria-label="Six variables à relier deux à deux pour créer des idées nouvelles, elles-mêmes reliables."></svg>
       <p class="status" id="reseau-status" aria-live="polite"></p>
       <div class="actions">
         <button type="button" class="btn" id="reseau-faux">Rendre deux variables fausses</button>
         <button type="button" class="btn" id="reseau-reset">Recommencer</button>
       </div>
       <ul class="legend">
-        <li><i class="k k-ink"></i>Variable juste</li>
-        <li><i class="k k-mal"></i>Variable ou idée fausse</li>
+        <li><i class="k k-ink"></i>Variable de départ</li>
         <li><i class="k k-bien"></i>Idée juste</li>
+        <li><i class="k k-mal"></i>Variable ou idée fausse</li>
       </ul>
-      <figcaption>Une idée née d'une variable fausse est fausse elle aussi, même si le lien est bien fait.</figcaption>
+      <figcaption>Une idée née d'une variable fausse est fausse elle aussi, et toutes les idées que l'on en tire ensuite le sont également.</figcaption>
     </figure>
   </section>
 
@@ -132,21 +133,17 @@
     </p>
 
     <figure class="fig" id="fig-portee">
-      <svg viewBox="0 0 520 300" role="img" aria-labelledby="portee-title">
-        <title id="portee-title">Un cercle dont le rayon représente la largeur de vue. La moitié haute est la capacité de faire le bien, la moitié basse la capacité de faire le mal. Les deux grandissent ensemble.</title>
-        <line x1="20" y1="150" x2="500" y2="150" class="axis"/>
-        <path id="arc-bien" class="bien"/>
-        <path id="arc-mal" class="mal"/>
-        <circle cx="260" cy="150" r="4" class="dot"/>
-        <text x="500" y="38" text-anchor="end" class="lab lab-bien">Capacité de faire le bien</text>
-        <text x="500" y="274" text-anchor="end" class="lab lab-mal">Capacité de faire le mal</text>
-      </svg>
+      <svg viewBox="0 0 520 300" role="img" aria-label="Un cercle représente ce que la personne comprend. Plus il s'élargit, plus il contient de points verts en haut et de points rouges en bas, en nombre égal."></svg>
+      <div class="tiles">
+        <div class="tile t-bien"><b id="portee-bien">0</b><span>Capacité de faire le bien</span></div>
+        <div class="tile t-mal"><b id="portee-mal">0</b><span>Capacité de faire le mal</span></div>
+      </div>
       <label class="range">
         <span>Vue étroite</span>
         <input type="range" id="largeur" min="0" max="100" value="35" aria-label="Largeur de vue">
         <span>Vue large</span>
       </label>
-      <figcaption>Déplacez le curseur&nbsp;: quand la vue s'élargit, la capacité de faire le bien et la capacité de faire le mal grandissent ensemble.</figcaption>
+      <figcaption>Chaque point est une chose que la personne comprend. Tout ce qu'elle comprend peut lui servir à aider (en haut) comme à nuire (en bas)&nbsp;: les deux nombres sont toujours égaux.</figcaption>
     </figure>
   </section>
 
@@ -214,7 +211,7 @@
     </p>
 
     <figure class="fig" id="fig-choix">
-      <svg viewBox="0 0 520 250" role="img" aria-label="Courbes du bien-être de la personne et de l'harmonie de son environnement, étape après étape."></svg>
+      <svg viewBox="0 0 520 400" role="img" aria-label="En haut, la personne entourée de dix proches. En bas, les courbes de son bien-être et de l'harmonie de son environnement, étape après étape."></svg>
       <p class="status" id="choix-status" aria-live="polite"></p>
       <div class="actions">
         <button type="button" class="btn btn-mal" id="choix-moi">Agir pour moi seul</button>
@@ -224,8 +221,10 @@
       <ul class="legend">
         <li><i class="k k-line-ink"></i>Mon bien-être</li>
         <li><i class="k k-line-bien"></i>Harmonie de mon environnement</li>
+        <li><i class="k k-line-dots"></i>Niveau de départ</li>
+        <li id="choix-ghost" hidden><i class="k k-line-ghost"></i>Mon bien-être à l'essai précédent</li>
       </ul>
-      <figcaption>Agir pour soi seul fait du bien tout de suite. Mais l'environnement se dégrade, et le bien-être finit par baisser avec lui.</figcaption>
+      <figcaption>Le cercle central, c'est vous&nbsp;: il grossit quand votre bien-être augmente. Les dix cercles autour sont votre environnement. Après un essai, touchez «&nbsp;Recommencer&nbsp;» et essayez l'autre manière d'agir pour comparer.</figcaption>
     </figure>
   </section>
 
@@ -285,24 +284,29 @@
     </p>
 
     <p>
-      Dans le schéma ci-dessous, chaque point représente une personne. Faites varier le risque
-      de souffrir quand on tient compte des autres, et observez combien de personnes gardent
-      une intelligence harmonieuse.
+      Dans le schéma ci-dessous, chaque point représente une personne. Au départ, toutes ont
+      une intelligence harmonieuse. Augmentez le risque de souffrir et observez&nbsp;: les
+      personnes les moins résistantes se mettent à penser d'abord à elles, puis leur entourage
+      suit.
     </p>
 
-    <figure class="fig" id="fig-population">
-      <svg viewBox="0 0 520 145" role="img" aria-label="Cent points représentant cent personnes, verts quand elles restent harmonieuses, rouges quand elles pensent d'abord à elles."></svg>
-      <p class="status" id="population-status" aria-live="polite"></p>
+    <figure class="fig" id="fig-societe">
+      <svg viewBox="0 0 320 320" role="img" aria-label="Cent personnes en grille, vertes quand elles restent harmonieuses, rouges quand elles pensent d'abord à elles."></svg>
+      <div class="bar" aria-hidden="true"><span id="bar-bien"></span><span id="bar-mal"></span></div>
+      <p class="status" id="societe-status" aria-live="polite"></p>
       <label class="range">
         <span>Risque faible</span>
-        <input type="range" id="risque" min="0" max="100" value="70" aria-label="Risque de souffrir quand on tient compte des autres">
+        <input type="range" id="risque" min="0" max="100" value="0" aria-label="Risque de souffrir quand on tient compte des autres">
         <span>Risque élevé</span>
       </label>
+      <div class="actions">
+        <button type="button" class="btn" id="societe-reset">Recommencer</button>
+      </div>
       <ul class="legend">
         <li><i class="k k-bien"></i>Intelligence harmonieuse</li>
         <li><i class="k k-mal"></i>Intelligence autocentrée</li>
       </ul>
-      <figcaption>Chaque personne résiste plus ou moins longtemps. Plus le risque de souffrir est élevé, plus elles sont nombreuses à penser d'abord à elles.</figcaption>
+      <figcaption>Plus une personne est entourée de personnes autocentrées, plus elle risque d'être blessée, et plus elle a de raisons de penser d'abord à elle. Baissez ensuite le risque&nbsp;: le retour vers l'harmonie est plus lent que la chute.</figcaption>
     </figure>
 
     <h3 class="sub">L'exemple des abeilles</h3>
@@ -376,23 +380,6 @@
       aime déjà.
     </p>
     <p>
-      Essayez avec le schéma ci-dessous. Touchez un désir pour y consacrer du temps&nbsp;: il
-      grossit. On ne peut atteindre qu'un désir voisin de ceux que l'on a déjà.
-    </p>
-
-    <figure class="fig" id="fig-chaine">
-      <svg viewBox="0 0 520 110" role="img" aria-label="Une chaîne de quatre désirs, des jeux vidéo aux échecs."></svg>
-      <div class="chain-labels cols-4">
-        <span>Jeux vidéo</span><span>Jeux de stratégie</span><span>Dames</span><span>Échecs</span>
-      </div>
-      <p class="status" id="chaine-status" aria-live="polite"></p>
-      <div class="actions">
-        <button type="button" class="btn" id="chaine-reset">Recommencer</button>
-      </div>
-      <figcaption>La taille d'un cercle représente la force du désir. Quand un désir grandit, les autres diminuent en proportion.</figcaption>
-    </figure>
-
-    <p>
       C'est en ce sens que, selon moi, on peut choisir ses désirs. Il faut d'abord comprendre
       pourquoi on aime ce que l'on aime, puis chercher les étapes qui mènent vers ce que l'on
       voudrait aimer. Et plus une personne s'attache à ses nouveaux désirs, plus les anciens
@@ -426,23 +413,6 @@
       émotionnellement. Plus elle leur consacre de temps, moins les anciens désirs sont
       entretenus, et ils finissent par s'effacer.
     </p>
-    <p>
-      Le dernier schéma reprend le même principe. Partez du centre, allez vers les désirs
-      sombres, puis essayez d'en sortir en avançant de l'autre côté.
-    </p>
-
-    <figure class="fig" id="fig-direction">
-      <svg viewBox="0 0 520 110" role="img" aria-label="Une chaîne de sept désirs, des plus sombres à gauche aux plus sains à droite."></svg>
-      <div class="chain-labels cols-3">
-        <span class="t-mal">Désirs sombres</span><span>Départ</span><span class="t-bien">Désirs sains</span>
-      </div>
-      <p class="status" id="direction-status" aria-live="polite"></p>
-      <div class="actions">
-        <button type="button" class="btn" id="direction-reset">Recommencer</button>
-      </div>
-      <figcaption>Les désirs sombres ne s'effacent pas d'un coup&nbsp;: ils s'affaiblissent à mesure que l'on consacre du temps à d'autres désirs.</figcaption>
-    </figure>
-
     <p>
       Pour moi, c'est ainsi qu'une personne peut sortir de ce cercle vicieux. Même une
       intelligence qui a évolué dans une mauvaise direction peut donc en changer.
