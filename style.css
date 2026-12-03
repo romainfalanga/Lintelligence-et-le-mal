@@ -125,40 +125,7 @@ figcaption {
   line-height: 1.4;
 }
 
-/* Figure 1 : les quatre cas */
-.switches { display: grid; gap: 0.9rem; }
-.switch { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.5rem; }
-.switch-label { flex: 1 1 100%; }
-@media (min-width: 36rem) { .switch-label { flex: 1 1 14rem; } }
-.switch button {
-  font: inherit;
-  font-size: 0.94em;
-  color: var(--ink);
-  background: var(--paper);
-  border: 1px solid var(--rule);
-  border-radius: 4px;
-  padding: 0.3rem 0.9rem 0.36rem;
-  min-height: 2.75rem;
-  cursor: pointer;
-}
-.switch button:hover { border-color: var(--ink); }
-.switch button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-.switch button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
-
-.verdict {
-  margin: 1rem 0 0;
-  padding: 0.9rem 1rem 1rem;
-  background: var(--paper);
-  border-radius: 4px;
-  min-height: 6.5em;
-  line-height: 1.4;
-}
-.verdict b { display: block; font-weight: 600; margin-bottom: 0.2em; }
-.verdict.ok b { color: var(--bien); }
-.verdict.ko b { color: var(--mal); }
-
 /* Figure 2 : la portée */
-#fig-portee svg { display: block; width: 100%; height: auto; overflow: visible; }
 .axis { stroke: var(--ink); stroke-width: 1; }
 .bien { fill: var(--bien); }
 .mal { fill: var(--mal); }
@@ -198,28 +165,98 @@ input[type="range"]::-moz-range-thumb {
 }
 input[type="range"]:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
-/* Figure 3 : le résumé */
-.tree { font-size: 0.94em; line-height: 1.42; }
-.root { font-weight: 600; font-size: 1.1em; margin-bottom: 0.75rem; }
-.branches { display: grid; gap: 0.75rem; }
-@media (min-width: 36rem) {
-  .branches { grid-template-columns: 2fr 3fr; }
-}
-.branch {
+/* ── Schémas interactifs ── */
+
+.fig svg { display: block; width: 100%; height: auto; overflow: visible; touch-action: manipulation; }
+.hit { fill: transparent; cursor: pointer; outline: none; }
+.hit:focus-visible { stroke: var(--ink); stroke-width: 2; stroke-dasharray: 4 4; }
+
+.status {
+  margin: 0.8rem 0 0;
+  padding: 0.7rem 0.9rem;
   background: var(--paper);
   border-radius: 4px;
-  border-top: 4px solid;
-  padding: 0.8rem 0.9rem 0.95rem;
+  font-size: 0.94em;
+  line-height: 1.4;
+  min-height: 3.6em;
 }
-.b-bien { border-color: var(--bien); }
-.b-mal { border-color: var(--mal); }
-.branch h4 { margin: 0 0 0.25rem; font-size: 1.15em; font-weight: 600; }
-.b-bien h4 { color: var(--bien); }
-.b-mal h4 { color: var(--mal); }
-.branch p { margin: 0; }
-.leaves { margin-top: 0.8rem; display: grid; gap: 0.7rem; }
-.leaf { padding-left: 0.8rem; border-left: 2px solid var(--mal); }
-.leaf h5 { margin: 0 0 0.1rem; font-size: 1em; font-weight: 600; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.8rem; }
+.btn {
+  font: inherit;
+  font-size: 0.92em;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  border-radius: 4px;
+  padding: 0.35rem 0.9rem 0.4rem;
+  min-height: 2.75rem;
+  cursor: pointer;
+}
+.btn:hover { background: var(--ink); color: var(--paper); }
+.btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.btn:disabled { opacity: 0.4; cursor: default; background: var(--paper); color: var(--ink); }
+.btn-mal { border-color: var(--mal); color: var(--mal); }
+.btn-mal:hover:not(:disabled) { background: var(--mal); color: var(--paper); }
+.btn-bien { border-color: var(--bien); color: var(--bien); }
+.btn-bien:hover:not(:disabled) { background: var(--bien); color: var(--paper); }
+
+.legend {
+  list-style: none;
+  margin: 0.8rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.2rem;
+  font-size: 0.86em;
+}
+.legend li { display: flex; align-items: center; gap: 0.45rem; }
+.k { display: inline-block; width: 0.8rem; height: 0.8rem; border-radius: 50%; flex: none; }
+.k-ink { background: var(--ink); }
+.k-mal { background: var(--mal); }
+.k-bien { background: var(--bien); }
+.k-line-ink, .k-line-bien { width: 1.4rem; height: 0; border-radius: 0; border-top: 3px solid var(--ink); }
+.k-line-bien { border-top: 3px dashed var(--bien); }
+
+/* Partie 1 : le réseau */
+.var { fill: var(--ink); stroke: var(--panel); stroke-width: 3; transition: fill 0.2s; }
+.var.bad { fill: var(--mal); }
+.var.sel { stroke: var(--ink); stroke-width: 3; stroke-dasharray: 5 4; fill-opacity: 0.75; }
+.link { stroke: var(--ink); stroke-width: 1.5; }
+.link.bad { stroke: var(--mal); }
+.idea { fill: var(--bien); stroke: var(--panel); stroke-width: 2.5; }
+.idea.bad { fill: var(--mal); }
+
+/* Partie 3 : les courbes */
+.grid { stroke: var(--rule); stroke-width: 1; stroke-dasharray: 3 5; }
+.curve { fill: none; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.curve.self { stroke: var(--ink); }
+.curve.env { stroke: var(--bien); stroke-dasharray: 7 6; }
+.pt { fill: var(--ink); stroke: var(--panel); stroke-width: 2; }
+.pt.bad { fill: var(--mal); }
+.pt.good { fill: var(--bien); }
+.pt.envpt { fill: var(--bien); }
+
+/* Partie 4 : la population */
+.person { fill: var(--bien); transition: fill 0.25s; }
+.person.bad { fill: var(--mal); }
+.status + .range { margin-top: 0.3rem; }
+
+/* Partie 5 : les chaînes de désirs */
+.chain-line { stroke: var(--rule); stroke-width: 2; }
+.desire { stroke: var(--panel); stroke-width: 2; transition: r 0.3s; }
+.desire.ink { fill: var(--ink); }
+.desire.bad { fill: var(--mal); }
+.desire.good { fill: var(--bien); }
+.desire.off { fill: var(--panel); stroke: var(--rule); stroke-width: 2; }
+.desire.off.near { stroke: var(--ink); stroke-dasharray: 3 3; }
+.chain-labels { display: grid; font-size: 0.86em; line-height: 1.25; text-align: center; margin-top: 0.2rem; }
+.chain-labels.cols-4 { grid-template-columns: repeat(4, 1fr); }
+.chain-labels.cols-3 { grid-template-columns: repeat(3, 1fr); }
+.chain-labels.cols-3 span:first-child { text-align: left; }
+.chain-labels.cols-3 span:last-child { text-align: right; }
+.t-mal { color: var(--mal); }
+.t-bien { color: var(--bien); }
 
 /* ── Conclusion ── */
 

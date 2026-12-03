@@ -80,21 +80,24 @@
       informations justes et une bonne manière de les relier.
     </p>
 
-    <figure class="fig" id="fig-combine">
-      <div class="switches">
-        <div class="switch" role="group" aria-label="Variables">
-          <span class="switch-label">Les informations de la personne sont</span>
-          <button type="button" data-k="v" data-v="1" aria-pressed="true">justes</button>
-          <button type="button" data-k="v" data-v="0" aria-pressed="false">fausses</button>
-        </div>
-        <div class="switch" role="group" aria-label="Connexions">
-          <span class="switch-label">Elle les relie</span>
-          <button type="button" data-k="c" data-v="1" aria-pressed="true">bien</button>
-          <button type="button" data-k="c" data-v="0" aria-pressed="false">mal</button>
-        </div>
+    <p>
+      Le schéma ci-dessous permet de le vérifier. Chaque point est une variable. Touchez-en
+      deux pour les relier&nbsp;: une idée nouvelle apparaît.
+    </p>
+
+    <figure class="fig" id="fig-reseau">
+      <svg viewBox="0 0 520 320" role="img" aria-label="Six variables disposées en cercle, à relier deux à deux pour créer des idées nouvelles."></svg>
+      <p class="status" id="reseau-status" aria-live="polite"></p>
+      <div class="actions">
+        <button type="button" class="btn" id="reseau-faux">Rendre deux variables fausses</button>
+        <button type="button" class="btn" id="reseau-reset">Recommencer</button>
       </div>
-      <p class="verdict" id="verdict" aria-live="polite"></p>
-      <figcaption>Les quatre cas possibles. Selon moi, un seul correspond à de l'intelligence.</figcaption>
+      <ul class="legend">
+        <li><i class="k k-ink"></i>Variable juste</li>
+        <li><i class="k k-mal"></i>Variable ou idée fausse</li>
+        <li><i class="k k-bien"></i>Idée juste</li>
+      </ul>
+      <figcaption>Une idée née d'une variable fausse est fausse elle aussi, même si le lien est bien fait.</figcaption>
     </figure>
   </section>
 
@@ -187,40 +190,42 @@
       de suite, sans tenir compte des dégâts que cela cause autour d'elle.
     </p>
     <p>Dans l'intelligence autocentrée, je distingue deux cas.</p>
+
+    <ol class="pair">
+      <li>
+        <h3>Sans le savoir</h3>
+        <p>
+          La personne ne se rend pas compte que ses actions abîment son environnement, ni que
+          cela finit par lui nuire à elle aussi.
+        </p>
+      </li>
+      <li>
+        <h3>En le sachant</h3>
+        <p>
+          La personne sait que ses actions abîment son environnement et que cela lui nuit à
+          elle aussi, mais elle continue, parce que cela lui est égal.
+        </p>
+      </li>
+    </ol>
+
     <p>
-      <strong>Premier cas&nbsp;: la personne n'a pas conscience du mal qu'elle fait.</strong>
-      Elle ne se rend pas compte que ses actions abîment son environnement, ni que cela finit
-      par lui nuire à elle aussi.
-    </p>
-    <p>
-      <strong>Deuxième cas&nbsp;: la personne a conscience du mal qu'elle fait.</strong>
-      Elle sait que ses actions abîment son environnement et que cela lui nuit à elle aussi,
-      mais elle continue quand même, parce que cela lui est égal.
+      Le schéma ci-dessous permet de comparer les deux formes d'intelligence. À chaque étape,
+      choisissez une manière d'agir et observez ce qui se passe avec le temps.
     </p>
 
-    <figure class="fig tree" aria-label="Les formes d'intelligence">
-      <div class="root">L'intelligence</div>
-      <div class="branches">
-        <div class="branch b-bien">
-          <h4>Harmonieuse</h4>
-          <p>La personne tient compte des effets de ses actions sur elle-même et sur son environnement.</p>
-        </div>
-        <div class="branch b-mal">
-          <h4>Autocentrée</h4>
-          <p>La personne pense d'abord à elle, même si son environnement en souffre.</p>
-          <div class="leaves">
-            <div class="leaf">
-              <h5>Sans le savoir</h5>
-              <p>Elle ne voit pas le mal qu'elle fait.</p>
-            </div>
-            <div class="leaf">
-              <h5>En le sachant</h5>
-              <p>Elle voit le mal qu'elle fait, mais elle continue.</p>
-            </div>
-          </div>
-        </div>
+    <figure class="fig" id="fig-choix">
+      <svg viewBox="0 0 520 250" role="img" aria-label="Courbes du bien-être de la personne et de l'harmonie de son environnement, étape après étape."></svg>
+      <p class="status" id="choix-status" aria-live="polite"></p>
+      <div class="actions">
+        <button type="button" class="btn btn-mal" id="choix-moi">Agir pour moi seul</button>
+        <button type="button" class="btn btn-bien" id="choix-tous">Agir en tenant compte des autres</button>
+        <button type="button" class="btn" id="choix-reset">Recommencer</button>
       </div>
-      <figcaption>Résumé des formes d'intelligence que je distingue.</figcaption>
+      <ul class="legend">
+        <li><i class="k k-line-ink"></i>Mon bien-être</li>
+        <li><i class="k k-line-bien"></i>Harmonie de mon environnement</li>
+      </ul>
+      <figcaption>Agir pour soi seul fait du bien tout de suite. Mais l'environnement se dégrade, et le bien-être finit par baisser avec lui.</figcaption>
     </figure>
   </section>
 
@@ -278,6 +283,27 @@
       adoptaient ensemble une intelligence harmonieuse, nous vivrions dans le meilleur monde
       possible.
     </p>
+
+    <p>
+      Dans le schéma ci-dessous, chaque point représente une personne. Faites varier le risque
+      de souffrir quand on tient compte des autres, et observez combien de personnes gardent
+      une intelligence harmonieuse.
+    </p>
+
+    <figure class="fig" id="fig-population">
+      <svg viewBox="0 0 520 145" role="img" aria-label="Cent points représentant cent personnes, verts quand elles restent harmonieuses, rouges quand elles pensent d'abord à elles."></svg>
+      <p class="status" id="population-status" aria-live="polite"></p>
+      <label class="range">
+        <span>Risque faible</span>
+        <input type="range" id="risque" min="0" max="100" value="70" aria-label="Risque de souffrir quand on tient compte des autres">
+        <span>Risque élevé</span>
+      </label>
+      <ul class="legend">
+        <li><i class="k k-bien"></i>Intelligence harmonieuse</li>
+        <li><i class="k k-mal"></i>Intelligence autocentrée</li>
+      </ul>
+      <figcaption>Chaque personne résiste plus ou moins longtemps. Plus le risque de souffrir est élevé, plus elles sont nombreuses à penser d'abord à elles.</figcaption>
+    </figure>
 
     <h3 class="sub">L'exemple des abeilles</h3>
     <p>
@@ -350,6 +376,23 @@
       aime déjà.
     </p>
     <p>
+      Essayez avec le schéma ci-dessous. Touchez un désir pour y consacrer du temps&nbsp;: il
+      grossit. On ne peut atteindre qu'un désir voisin de ceux que l'on a déjà.
+    </p>
+
+    <figure class="fig" id="fig-chaine">
+      <svg viewBox="0 0 520 110" role="img" aria-label="Une chaîne de quatre désirs, des jeux vidéo aux échecs."></svg>
+      <div class="chain-labels cols-4">
+        <span>Jeux vidéo</span><span>Jeux de stratégie</span><span>Dames</span><span>Échecs</span>
+      </div>
+      <p class="status" id="chaine-status" aria-live="polite"></p>
+      <div class="actions">
+        <button type="button" class="btn" id="chaine-reset">Recommencer</button>
+      </div>
+      <figcaption>La taille d'un cercle représente la force du désir. Quand un désir grandit, les autres diminuent en proportion.</figcaption>
+    </figure>
+
+    <p>
       C'est en ce sens que, selon moi, on peut choisir ses désirs. Il faut d'abord comprendre
       pourquoi on aime ce que l'on aime, puis chercher les étapes qui mènent vers ce que l'on
       voudrait aimer. Et plus une personne s'attache à ses nouveaux désirs, plus les anciens
@@ -383,6 +426,23 @@
       émotionnellement. Plus elle leur consacre de temps, moins les anciens désirs sont
       entretenus, et ils finissent par s'effacer.
     </p>
+    <p>
+      Le dernier schéma reprend le même principe. Partez du centre, allez vers les désirs
+      sombres, puis essayez d'en sortir en avançant de l'autre côté.
+    </p>
+
+    <figure class="fig" id="fig-direction">
+      <svg viewBox="0 0 520 110" role="img" aria-label="Une chaîne de sept désirs, des plus sombres à gauche aux plus sains à droite."></svg>
+      <div class="chain-labels cols-3">
+        <span class="t-mal">Désirs sombres</span><span>Départ</span><span class="t-bien">Désirs sains</span>
+      </div>
+      <p class="status" id="direction-status" aria-live="polite"></p>
+      <div class="actions">
+        <button type="button" class="btn" id="direction-reset">Recommencer</button>
+      </div>
+      <figcaption>Les désirs sombres ne s'effacent pas d'un coup&nbsp;: ils s'affaiblissent à mesure que l'on consacre du temps à d'autres désirs.</figcaption>
+    </figure>
+
     <p>
       Pour moi, c'est ainsi qu'une personne peut sortir de ce cercle vicieux. Même une
       intelligence qui a évolué dans une mauvaise direction peut donc en changer.
