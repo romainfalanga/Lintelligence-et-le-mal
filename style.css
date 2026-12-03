@@ -184,13 +184,13 @@ input[type="range"]:focus-visible { outline: 2px solid var(--ink); outline-offse
   min-height: 2.75rem;
   cursor: pointer;
 }
-.btn:hover { background: var(--ink); color: var(--paper); }
+@media (hover: hover) { .btn:hover:not(:disabled) { background: var(--ink); color: var(--paper); } }
 .btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .btn:disabled { opacity: 0.4; cursor: default; background: var(--paper); color: var(--ink); }
 .btn-mal { border-color: var(--mal); color: var(--mal); }
-.btn-mal:hover:not(:disabled) { background: var(--mal); color: var(--paper); }
+@media (hover: hover) { .btn-mal:hover:not(:disabled) { background: var(--mal); color: var(--paper); } }
 .btn-bien { border-color: var(--bien); color: var(--bien); }
-.btn-bien:hover:not(:disabled) { background: var(--bien); color: var(--paper); }
+@media (hover: hover) { .btn-bien:hover:not(:disabled) { background: var(--bien); color: var(--paper); } }
 
 .legend {
   list-style: none;
@@ -207,11 +207,9 @@ input[type="range"]:focus-visible { outline: 2px solid var(--ink); outline-offse
 .k-mal { background: var(--mal); }
 .k-bien { background: var(--bien); }
 
-.k-line-ink, .k-line-bien, .k-line-dots, .k-line-ghost { width: 1.4rem; height: 0; border-radius: 0; border-top: 3px solid var(--ink); }
+.k-line-ink, .k-line-bien, .k-line-dots { width: 1.4rem; height: 0; border-radius: 0; border-top: 3px solid var(--ink); }
 .k-line-bien { border-top: 3px dashed var(--bien); }
 .k-line-dots { border-top: 2px dotted var(--ink-2); }
-.k-line-ghost { border-top: 3px solid var(--rule); }
-.legend li[hidden] { display: none; }
 
 /* Partie 1 : le réseau */
 .var { fill: var(--ink); stroke: var(--panel); stroke-width: 3; transition: fill 0.2s; }
@@ -241,34 +239,15 @@ input[type="range"]:focus-visible { outline: 2px solid var(--ink); outline-offse
 .tile.t-bien { border-color: var(--bien); } .tile.t-bien b { color: var(--bien); }
 .tile.t-mal { border-color: var(--mal); } .tile.t-mal b { color: var(--mal); }
 
-/* Partie 3 : la scène et les courbes */
-.tie { stroke: var(--rule); stroke-width: 1.5; }
-.other { fill: var(--bien); stroke: var(--panel); stroke-width: 2.5; transition: fill 0.3s; }
-.other.bad { fill: var(--mal); }
-.self-dot { fill: var(--ink); stroke: var(--panel); stroke-width: 3; transition: r 0.3s; }
+/* Partie 3 : les courbes */
 .grid { stroke: var(--ink-2); stroke-width: 1.5; stroke-dasharray: 2 5; }
 .area { fill: var(--ink); opacity: 0.07; }
 .curve { fill: none; stroke-width: 3.5; stroke-linejoin: round; stroke-linecap: round; }
 .curve.self { stroke: var(--ink); }
 .curve.env { stroke: var(--bien); stroke-dasharray: 8 7; }
-.curve.ghost { stroke: var(--rule); stroke-width: 3; }
 .pt { fill: var(--ink); stroke: var(--panel); stroke-width: 2; }
 .pt.bad { fill: var(--mal); }
 .pt.good { fill: var(--bien); }
-
-/* Partie 4 : la société */
-#fig-societe svg { max-width: 22rem; margin-inline: auto; }
-.person { fill: var(--bien); transition: fill 0.3s; }
-.person.bad { fill: var(--mal); }
-.bar { display: flex; height: 1.7rem; margin-top: 0.8rem; border-radius: 4px; overflow: hidden; background: var(--paper); }
-.bar span {
-  display: flex; align-items: center; justify-content: center; overflow: hidden;
-  color: var(--paper); font-size: 0.86em; font-weight: 600; font-variant-numeric: tabular-nums;
-  transition: width 0.3s;
-}
-#bar-bien { background: var(--bien); }
-#bar-mal { background: var(--mal); }
-.status + .range { margin-top: 0.3rem; }
 
 /* ── Conclusion ── */
 

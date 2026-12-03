@@ -81,20 +81,20 @@
     </p>
 
     <p>
-      Le schéma ci-dessous permet de le vérifier. Chaque point noir est une variable.
-      Touchez-en deux pour les relier&nbsp;: une idée nouvelle apparaît. Cette idée devient à
-      son tour une variable, que vous pouvez relier aux autres.
+      Le schéma ci-dessous permet de le vérifier. Chaque grand point est une variable&nbsp;:
+      quatre sont justes, deux sont fausses. Touchez-en deux pour les relier&nbsp;: une idée
+      nouvelle apparaît. Cette idée devient à son tour une variable, que vous pouvez relier
+      aux autres.
     </p>
 
     <figure class="fig" id="fig-reseau">
       <svg viewBox="0 0 520 340" role="img" aria-label="Six variables à relier deux à deux pour créer des idées nouvelles, elles-mêmes reliables."></svg>
       <p class="status" id="reseau-status" aria-live="polite"></p>
       <div class="actions">
-        <button type="button" class="btn" id="reseau-faux">Rendre deux variables fausses</button>
         <button type="button" class="btn" id="reseau-reset">Recommencer</button>
       </div>
       <ul class="legend">
-        <li><i class="k k-ink"></i>Variable de départ</li>
+        <li><i class="k k-ink"></i>Variable juste</li>
         <li><i class="k k-bien"></i>Idée juste</li>
         <li><i class="k k-mal"></i>Variable ou idée fausse</li>
       </ul>
@@ -211,7 +211,7 @@
     </p>
 
     <figure class="fig" id="fig-choix">
-      <svg viewBox="0 0 520 400" role="img" aria-label="En haut, la personne entourée de dix proches. En bas, les courbes de son bien-être et de l'harmonie de son environnement, étape après étape."></svg>
+      <svg viewBox="0 0 520 250" role="img" aria-label="Courbes du bien-être de la personne et de l'harmonie de son environnement, étape après étape."></svg>
       <p class="status" id="choix-status" aria-live="polite"></p>
       <div class="actions">
         <button type="button" class="btn btn-mal" id="choix-moi">Agir pour moi seul</button>
@@ -222,9 +222,8 @@
         <li><i class="k k-line-ink"></i>Mon bien-être</li>
         <li><i class="k k-line-bien"></i>Harmonie de mon environnement</li>
         <li><i class="k k-line-dots"></i>Niveau de départ</li>
-        <li id="choix-ghost" hidden><i class="k k-line-ghost"></i>Mon bien-être à l'essai précédent</li>
       </ul>
-      <figcaption>Le cercle central, c'est vous&nbsp;: il grossit quand votre bien-être augmente. Les dix cercles autour sont votre environnement. Après un essai, touchez «&nbsp;Recommencer&nbsp;» et essayez l'autre manière d'agir pour comparer.</figcaption>
+      <figcaption>Agir pour soi seul fait du bien tout de suite. Mais l'environnement se dégrade, et le bien-être finit par retomber plus bas qu'au départ.</figcaption>
     </figure>
   </section>
 
@@ -282,32 +281,6 @@
       adoptaient ensemble une intelligence harmonieuse, nous vivrions dans le meilleur monde
       possible.
     </p>
-
-    <p>
-      Dans le schéma ci-dessous, chaque point représente une personne. Au départ, toutes ont
-      une intelligence harmonieuse. Augmentez le risque de souffrir et observez&nbsp;: les
-      personnes les moins résistantes se mettent à penser d'abord à elles, puis leur entourage
-      suit.
-    </p>
-
-    <figure class="fig" id="fig-societe">
-      <svg viewBox="0 0 320 320" role="img" aria-label="Cent personnes en grille, vertes quand elles restent harmonieuses, rouges quand elles pensent d'abord à elles."></svg>
-      <div class="bar" aria-hidden="true"><span id="bar-bien"></span><span id="bar-mal"></span></div>
-      <p class="status" id="societe-status" aria-live="polite"></p>
-      <label class="range">
-        <span>Risque faible</span>
-        <input type="range" id="risque" min="0" max="100" value="0" aria-label="Risque de souffrir quand on tient compte des autres">
-        <span>Risque élevé</span>
-      </label>
-      <div class="actions">
-        <button type="button" class="btn" id="societe-reset">Recommencer</button>
-      </div>
-      <ul class="legend">
-        <li><i class="k k-bien"></i>Intelligence harmonieuse</li>
-        <li><i class="k k-mal"></i>Intelligence autocentrée</li>
-      </ul>
-      <figcaption>Plus une personne est entourée de personnes autocentrées, plus elle risque d'être blessée, et plus elle a de raisons de penser d'abord à elle. Baissez ensuite le risque&nbsp;: le retour vers l'harmonie est plus lent que la chute.</figcaption>
-    </figure>
 
     <h3 class="sub">L'exemple des abeilles</h3>
     <p>

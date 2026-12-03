@@ -32,7 +32,6 @@
   (function () {
     var svg = svgOf('fig-reseau');
     var status = document.getElementById('reseau-status');
-    var btnFaux = document.getElementById('reseau-faux');
     var btnReset = document.getElementById('reseau-reset');
     if (!svg) return;
 
@@ -44,10 +43,10 @@
       base.push({ x: W / 2 + 215 * Math.cos(a), y: H / 2 + 135 * Math.sin(a), parents: null, gen: 0 });
     }
 
-    var nodes, pairs, selected, withFalse, lastNew, note;
+    var nodes, pairs, selected, lastNew, note;
 
     function reset() {
-      nodes = base.slice(); pairs = {}; selected = -1; withFalse = false; lastNew = -1; note = '';
+      nodes = base.slice(); pairs = {}; selected = -1; lastNew = -1; note = '';
       render();
     }
 
@@ -56,7 +55,7 @@
       var n = nodes[i];
       memo[i] = n.parents
         ? isFalse(n.parents[0], memo) || isFalse(n.parents[1], memo)
-        : withFalse && FALSE_IDX.indexOf(i) !== -1;
+        : FALSE_IDX.indexOf(i) !== -1;
       return memo[i];
     }
 
@@ -132,10 +131,8 @@
         if (ideas === 1 && selected === -1) msg += ' Essayez de relier cette idée à une variable.';
       }
       status.textContent = note + msg;
-      btnFaux.textContent = withFalse ? 'Rendre toutes les variables justes' : 'Rendre deux variables fausses';
     }
 
-    btnFaux.addEventListener('click', function () { withFalse = !withFalse; lastNew = -1; note = ''; render(); });
     btnReset.addEventListener('click', reset);
     reset();
   })();
@@ -197,31 +194,16 @@
     var bMoi = document.getElementById('choix-moi');
     var bTous = document.getElementById('choix-tous');
     var bReset = document.getElementById('choix-reset');
-    var ghostLegend = document.getElementById('choix-ghost');
     if (!svg) return;
 
-    var MAX = 12, X0 = 22, X1 = 498, Y0 = 388, Y1 = 196;
-    var SC = { x: 260, y: 82 };
-    var ORDER = [3, 8, 0, 6, 1, 9, 4, 7, 2, 5];
-    var neighbours = [];
-    [-64, -32, 0, 32, 64].forEach(function (deg) {
-      var a = (deg * Math.PI) / 180;
-      neighbours.push({ x: SC.x + 205 * Math.cos(a), y: SC.y + 66 * Math.sin(a) });
-      neighbours.push({ x: SC.x - 205 * Math.cos(a), y: SC.y + 66 * Math.sin(a) });
-    });
-
-    var self, env, lag, joy, acts, ghost = null;
+    var MAX = 12, X0 = 22, X1 = 498, Y0 = 232, Y1 = 16;
+    var self, env, lag, joy, acts;
 
     function clamp(v) { return Math.max(0, Math.min(100, v)); }
     function x(i) { return X0 + (i * (X1 - X0)) / MAX; }
     function y(v) { return Y0 - (v / 100) * (Y0 - Y1); }
 
-    function start() { self = [50]; env = [50]; lag = 50; joy = 0; acts = []; render(); }
-
-    function reset() {
-      if (acts.length) ghost = self.slice();
-      start();
-    }
+    function reset() { self = [50]; env = [50]; lag = 50; joy = 0; acts = []; render(); }
 
     // Le plaisir immédiat s'estompe vite ; l'état de l'environnement finit par se répercuter sur soi.
     function act(kind) {
@@ -242,22 +224,9 @@
       svg.innerHTML = '';
       var n = acts.length, s = self[n], e = env[n];
 
-      // La scène : moi au centre, mon environnement autour
-      var healthy = Math.round(e / 10);
-      neighbours.forEach(function (p, i) {
-        el('line', { x1: SC.x, y1: SC.y, x2: p.x, y2: p.y, 'class': 'tie' }, svg);
-      });
-      neighbours.forEach(function (p, i) {
-        var good = ORDER.indexOf(i) < healthy;
-        el('circle', { cx: p.x, cy: p.y, r: 12, 'class': 'other' + (good ? '' : ' bad') }, svg);
-      });
-      el('circle', { cx: SC.x, cy: SC.y, r: (12 + s * 0.3).toFixed(1), 'class': 'self-dot' }, svg);
-
-      // Le graphique
       el('line', { x1: X0, y1: Y0, x2: X1, y2: Y0, 'class': 'axis' }, svg);
       el('line', { x1: X0, y1: y(50), x2: X1, y2: y(50), 'class': 'grid' }, svg);
       for (var i = 1; i <= MAX; i++) el('line', { x1: x(i), y1: Y0, x2: x(i), y2: Y0 + 5, 'class': 'axis' }, svg);
-      if (ghost) el('path', { d: path(ghost), 'class': 'curve ghost' }, svg);
       if (n) el('path', { d: path(self) + ' L' + x(n) + ' ' + Y0 + ' L' + x(0) + ' ' + Y0 + ' Z', 'class': 'area' }, svg);
       el('path', { d: path(env), 'class': 'curve env' }, svg);
       el('path', { d: path(self), 'class': 'curve self' }, svg);
@@ -268,106 +237,21 @@
 
       var msg;
       if (!n) {
-        msg = ghost ? 'Nouvel essai. La courbe grise rappelle votre bien-être à l’essai précédent.'
-                    : 'Au départ, votre bien-être et l’harmonie de votre environnement sont au même niveau.';
+        msg = 'Au départ, votre bien-être et l\u2019harmonie de votre environnement sont au même niveau.';
       } else {
-        var d = Math.round(s) - 50;
-        msg = 'Étape ' + n + ' sur ' + MAX + '. Votre bien-être est ' +
-          (d > 0 ? 'plus haut qu’au départ' : d < 0 ? 'plus bas qu’au départ' : 'au même niveau qu’au départ') +
-          ' (' + (d > 0 ? '+' : '') + d + '). ' + healthy + ' de vos 10 proches vont bien.';
-        if (n >= MAX) msg += ' Fin de l’essai : touchez « Recommencer » pour comparer avec l’autre manière d’agir.';
+        var d = Math.round(s) - 50, de = Math.round(e) - 50;
+        var haut = d > 0 ? 'plus haut qu\u2019au départ' : d < 0 ? 'plus bas qu\u2019au départ' : 'au niveau de départ';
+        var harm = de > 0 ? 'plus haute qu\u2019au départ' : de < 0 ? 'plus basse qu\u2019au départ' : 'au niveau de départ';
+        msg = 'Étape ' + n + ' sur ' + MAX + '. Votre bien-être est ' + haut + '. L\u2019harmonie de votre environnement est ' + harm + '.';
+        if (n >= MAX) msg += ' Fin de l\u2019essai.';
       }
       status.textContent = msg;
       bMoi.disabled = bTous.disabled = n >= MAX;
-      ghostLegend.hidden = !ghost;
     }
 
     bMoi.addEventListener('click', function () { act('moi'); });
     bTous.addEventListener('click', function () { act('tous'); });
     bReset.addEventListener('click', reset);
-    start();
-  })();
-
-  // ───────── Partie 4 : le risque de souffrir et la propagation dans une société ─────────
-  (function () {
-    var svg = svgOf('fig-societe');
-    var status = document.getElementById('societe-status');
-    var input = document.getElementById('risque');
-    var bReset = document.getElementById('societe-reset');
-    var barBien = document.getElementById('bar-bien');
-    var barMal = document.getElementById('bar-mal');
-    if (!svg || !input) return;
-
-    var SIDE = 10, STEP = 32;
-    var rand = rng(23);
-    var people = [];
-    for (var row = 0; row < SIDE; row++) {
-      for (var col = 0; col < SIDE; col++) {
-        people.push({
-          row: row, col: col, selfish: false,
-          resist: 0.1 + 0.9 * rand(),
-          node: el('circle', { cx: 16 + col * STEP, cy: 16 + row * STEP, r: 12, 'class': 'person' }, svg)
-        });
-      }
-    }
-    var timer = null, moved = false;
-
-    function at(r, c) { return r < 0 || c < 0 || r >= SIDE || c >= SIDE ? null : people[r * SIDE + c]; }
-
-    function pressure(p, base) {
-      var total = 0, bad = 0;
-      for (var dr = -1; dr <= 1; dr++) for (var dc = -1; dc <= 1; dc++) {
-        if (!dr && !dc) continue;
-        var q = at(p.row + dr, p.col + dc);
-        if (q) { total++; if (q.selfish) bad++; }
-      }
-      return base * (0.55 + 0.45 * (bad / total));   // l'entourage amplifie le risque
-    }
-
-    function tick() {
-      var base = Number(input.value) / 100;
-      var next = people.map(function (p) {
-        var pr = pressure(p, base);
-        if (!p.selfish) return pr > p.resist;
-        return !(pr < 0.05 || pr < p.resist - 0.12);   // on revient moins facilement qu'on ne bascule
-      });
-      var changed = false;
-      people.forEach(function (p, i) { if (p.selfish !== next[i]) { p.selfish = next[i]; changed = true; } });
-      render();
-      if (!changed) { clearInterval(timer); timer = null; }
-    }
-
-    function run() { moved = true; if (!timer) timer = setInterval(tick, 320); }
-
-    function render() {
-      var bad = 0;
-      people.forEach(function (p) {
-        if (p.selfish) bad++;
-        p.node.setAttribute('class', 'person' + (p.selfish ? ' bad' : ''));
-      });
-      var good = people.length - bad;
-      barBien.style.width = good + '%';
-      barMal.style.width = bad + '%';
-      barBien.textContent = good >= 12 ? good : '';
-      barMal.textContent = bad >= 12 ? bad : '';
-      if (!bad) {
-        status.textContent = moved
-          ? 'Les 100 personnes ont une intelligence harmonieuse.'
-          : 'Au départ, les 100 personnes ont une intelligence harmonieuse. Augmentez le risque.';
-      } else if (!good) {
-        status.textContent = 'Les 100 personnes pensent d’abord à elles.';
-      } else {
-        status.textContent = plural(good, 'personne garde', 'personnes gardent') + ' une intelligence harmonieuse. ' +
-          plural(bad, 'pense', 'pensent') + ' d’abord à ' + (bad > 1 ? 'elles' : 'elle') + '.';
-      }
-    }
-
-    input.addEventListener('input', run);
-    bReset.addEventListener('click', function () {
-      if (timer) { clearInterval(timer); timer = null; }
-      people.forEach(function (p) { p.selfish = false; });
-      input.value = 0; moved = false; render();
-    });
-    render();
+    reset();
   })();
 })();
