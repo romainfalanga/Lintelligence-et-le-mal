@@ -6,14 +6,14 @@
 
   var state = { v: '1', c: '1' };
   var cases = {
-    '11': ['ok', "C'est de l'intelligence.",
-      "Des informations justes, reliées avec justesse : la pensée qui en sort est fiable."],
-    '01': ['ko', "Ce n'est pas de l'intelligence.",
-      "Le raisonnement est rigoureux, mais il s'exerce sur des informations fausses. Il mène donc, logiquement, à des conclusions fausses."],
-    '10': ['ko', "Ce n'est pas de l'intelligence.",
-      "Le savoir est exact, mais mal relié. Il reste à l'état de culture et ne produit pas de pensée nouvelle."],
-    '00': ['ko', "Ce n'est pas de l'intelligence.",
-      "Des informations fausses, mal reliées : rien de fiable ne peut en sortir."]
+    '11': ['ok', "Pour moi, c'est de l'intelligence.",
+      "La personne part d'informations justes et les relie bien. Ses conclusions sont fiables."],
+    '01': ['ko', "Pour moi, ce n'est pas de l'intelligence.",
+      "La personne raisonne bien, mais à partir d'informations fausses. Ses conclusions sont donc fausses."],
+    '10': ['ko', "Pour moi, ce n'est pas de l'intelligence.",
+      "La personne a des informations justes, mais elle les relie mal. Elle n'en tire pas de conclusions fiables."],
+    '00': ['ko', "Pour moi, ce n'est pas de l'intelligence.",
+      "Les informations sont fausses et elles sont mal reliées. Aucune conclusion fiable ne peut en sortir."]
   };
 
   function render() {
