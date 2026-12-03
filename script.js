@@ -196,41 +196,44 @@
     var bReset = document.getElementById('choix-reset');
     if (!svg) return;
 
-    var MAX = 12, X0 = 22, X1 = 498, Y0 = 232, Y1 = 16;
+    var X0 = 22, X1 = 498, Y0 = 232, Y1 = 16, START = 50;
     var self, env, lag, joy, acts;
 
-    function clamp(v) { return Math.max(0, Math.min(100, v)); }
-    function x(i) { return X0 + (i * (X1 - X0)) / MAX; }
-    function y(v) { return Y0 - (v / 100) * (Y0 - Y1); }
-
-    function reset() { self = [50]; env = [50]; lag = 50; joy = 0; acts = []; render(); }
+    function reset() { self = [START]; env = [START]; lag = START; joy = 0; acts = []; render(); }
 
     // Le plaisir immédiat s'estompe vite ; l'état de l'environnement finit par se répercuter sur soi.
+    // Aucune borne : on peut toujours faire mieux, ou pire.
     function act(kind) {
-      if (acts.length >= MAX) return;
       var e = env[env.length - 1];
       if (kind === 'moi') { joy = joy * 0.5 + 26; e -= 10; } else { joy = joy * 0.5 + 4; e += 6; }
-      e = clamp(e);
       lag += 0.4 * (e - lag);
-      self.push(clamp(1.2 * lag - 10 + joy)); env.push(e); acts.push(kind);
+      self.push(1.2 * lag - 10 + joy); env.push(e); acts.push(kind);
       render();
-    }
-
-    function path(arr) {
-      return arr.map(function (v, i) { return (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1); }).join(' ');
     }
 
     function render() {
       svg.innerHTML = '';
       var n = acts.length, s = self[n], e = env[n];
 
+      // Les échelles s'adaptent : la courbe ne touche jamais le bord du schéma.
+      var all = self.concat(env);
+      var hi = Math.max(100, Math.max.apply(null, all)), lo = Math.min(0, Math.min.apply(null, all));
+      var pad = (hi - lo) * 0.08; hi += pad; if (lo < 0) lo -= pad;
+      var span = Math.max(12, n);
+      function x(i) { return X0 + (i * (X1 - X0)) / span; }
+      function y(v) { return Y0 - ((v - lo) / (hi - lo)) * (Y0 - Y1); }
+      function path(arr) {
+        return arr.map(function (v, i) { return (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1); }).join(' ');
+      }
+
       el('line', { x1: X0, y1: Y0, x2: X1, y2: Y0, 'class': 'axis' }, svg);
-      el('line', { x1: X0, y1: y(50), x2: X1, y2: y(50), 'class': 'grid' }, svg);
-      for (var i = 1; i <= MAX; i++) el('line', { x1: x(i), y1: Y0, x2: x(i), y2: Y0 + 5, 'class': 'axis' }, svg);
+      el('line', { x1: X0, y1: y(START), x2: X1, y2: y(START), 'class': 'grid' }, svg);
       if (n) el('path', { d: path(self) + ' L' + x(n) + ' ' + Y0 + ' L' + x(0) + ' ' + Y0 + ' Z', 'class': 'area' }, svg);
       el('path', { d: path(env), 'class': 'curve env' }, svg);
       el('path', { d: path(self), 'class': 'curve self' }, svg);
+      var small = n > 30;
       self.forEach(function (v, i) {
+        if (small && i !== n) return;
         var cls = i === 0 ? 'pt' : 'pt ' + (acts[i - 1] === 'moi' ? 'bad' : 'good');
         el('circle', { cx: x(i), cy: y(v), r: i === n ? 8 : 5.5, 'class': cls }, svg);
       });
@@ -239,14 +242,12 @@
       if (!n) {
         msg = 'Au départ, votre bien-être et l\u2019harmonie de votre environnement sont au même niveau.';
       } else {
-        var d = Math.round(s) - 50, de = Math.round(e) - 50;
+        var d = Math.round(s) - START, de = Math.round(e) - START;
         var haut = d > 0 ? 'plus haut qu\u2019au départ' : d < 0 ? 'plus bas qu\u2019au départ' : 'au niveau de départ';
         var harm = de > 0 ? 'plus haute qu\u2019au départ' : de < 0 ? 'plus basse qu\u2019au départ' : 'au niveau de départ';
-        msg = 'Étape ' + n + ' sur ' + MAX + '. Votre bien-être est ' + haut + '. L\u2019harmonie de votre environnement est ' + harm + '.';
-        if (n >= MAX) msg += ' Fin de l\u2019essai.';
+        msg = 'Étape ' + n + '. Votre bien-être est ' + haut + '. L\u2019harmonie de votre environnement est ' + harm + '.';
       }
       status.textContent = msg;
-      bMoi.disabled = bTous.disabled = n >= MAX;
     }
 
     bMoi.addEventListener('click', function () { act('moi'); });
