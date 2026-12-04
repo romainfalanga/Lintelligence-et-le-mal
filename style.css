@@ -18,14 +18,14 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--serif);
-  font-size: clamp(1.3125rem, 0.6vw + 1.2rem, 1.5rem);
+  font-size: clamp(1.125rem, 0.5vw + 1rem, 1.3125rem);
   line-height: 1.6;
   font-optical-sizing: auto;
   text-rendering: optimizeLegibility;
 }
 
 .masthead, main, footer {
-  width: min(100% - 2.5rem, 44rem);
+  width: min(100% - 2.5rem, 40rem);
   margin-inline: auto;
 }
 
@@ -106,7 +106,7 @@ strong { font-weight: 600; }
 .mal-t { color: var(--mal); }
 
 footer {
-  width: min(100% - 2.5rem, 44rem);
+  width: min(100% - 2.5rem, 40rem);
   margin-inline: auto;
 }
 
@@ -320,7 +320,7 @@ input[type="range"]:focus-visible { outline: 2px solid var(--ink); outline-offse
 .pt.good { fill: var(--bien); }
 
 footer {
-  width: min(100% - 2.5rem, 44rem);
+  width: min(100% - 2.5rem, 40rem);
   margin-inline: auto;
 }
 
