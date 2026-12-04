@@ -1,0 +1,6 @@
+captures/
+__pycache__/
+pdf/print.html
+pdf/essai.pdf
+pdf/widths.json
+pdf/tp-*.png
