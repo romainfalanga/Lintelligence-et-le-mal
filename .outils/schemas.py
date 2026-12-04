@@ -142,7 +142,7 @@ def fig_enfance():
         L(x, 30, x, 172, 'ln ln-bien w2'), arrow(x, 181, 90, 8.5, 'f-bien'),
         P(f'M{x} 104 C {x} 152 85 118 85 172', 'ln ln-mal w2'), arrow(85, 181, 90, 8.5, 'f-mal'),
         C(x, 26, 7, 'f-bien halo'), C(x, 84, 5, 'f-panel ln'),
-        T(240, 24, "L'enfant", 't-b', 'end'), T(240, 38, 'croit en un monde juste', 't-s', 'end'),
+        T(240, 24, "L'enfant", 't-b', 'end'), T(240, 38, "s'attend à un monde juste", 't-s', 'end'),
         T(240, 82, 'Il constate que le monde', 't-s', 'end'), T(240, 96, "n'est pas juste.", 't-s', 'end'),
         T(85, 204, 'Intelligence autocentrée', 't-b t-mal', 'middle'),
         T(85, 220, "penser d'abord à soi", 't-s', 'middle'), T(85, 234, 'paraît plus pertinent', 't-s', 'middle'),
@@ -150,7 +150,7 @@ def fig_enfance():
         T(x, 220, 'ne pas baisser les bras,', 't-s', 'middle'), T(x, 234, 'agir pour un monde juste', 't-s', 'middle'),
     ]
     return figure('fig-enfance', 244,
-        "Un enfant croit en un monde juste. Lorsqu'il constate que le monde n'est pas juste, "
+        "Un enfant s'attend à un monde juste. Lorsqu'il constate que le monde n'est pas juste, "
         "deux trajectoires se séparent. L'une continue tout droit vers l'intelligence harmonieuse, "
         "l'autre s'en écarte vers l'intelligence autocentrée.",
         parts,
