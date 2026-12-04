@@ -44,6 +44,87 @@ h1 {
 }
 h1 em { color: var(--mal); font-weight: 400; }
 
+.byline {
+  margin: 0.6rem 0 0;
+  text-align: center;
+  font-style: italic;
+  color: var(--ink-2);
+}
+
+.lede {
+  margin: 1.5rem 0 0;
+  font-size: 1.12em;
+  line-height: 1.5;
+}
+
+/* ── Sections ── */
+
+section { margin-top: 3.25rem; scroll-margin-top: 1rem; }
+
+h2 {
+  margin: 0 0 1.1rem;
+  font-weight: 600;
+  font-size: clamp(1.55rem, 4.2vw, 2.1rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+h2 .n { color: var(--mal); font-weight: 400; margin-right: 0.15em; }
+
+p { margin: 0 0 1em; }
+p:last-child { margin-bottom: 0; }
+strong { font-weight: 600; }
+
+/* Les deux éléments */
+.pair {
+  list-style: none;
+  counter-reset: pair;
+  margin: 1.5rem 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+@media (min-width: 36rem) {
+  .pair { grid-template-columns: 1fr 1fr; }
+}
+.pair li {
+  counter-increment: pair;
+  background: var(--panel);
+  border-radius: 6px;
+  padding: 1rem 1.1rem 1.1rem;
+}
+.pair h3 { margin: 0 0 0.3rem; font-size: 1.12em; font-weight: 600; line-height: 1.2; }
+.pair p { font-size: 0.94em; line-height: 1.48; }
+
+.sub {
+  margin: 2rem 0 0.7rem;
+  font-size: 1.3em;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.bien-t { color: var(--bien); }
+.mal-t { color: var(--mal); }
+
+footer {
+  width: min(100% - 2.5rem, 44rem);
+  margin-inline: auto;
+}
+
+/* ── En-tête ── */
+
+.masthead { padding-top: clamp(2rem, 7vh, 4rem); }
+
+h1 {
+  margin: 0;
+  font-weight: 400;
+  font-size: clamp(2.5rem, 9vw, 4.5rem);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  text-align: center;
+}
+h1 em { color: var(--mal); font-weight: 400; }
+
 .lede {
   margin: 1.5rem 0 0;
   font-size: 1.12em;
