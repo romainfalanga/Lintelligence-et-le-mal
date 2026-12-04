@@ -49,48 +49,47 @@ def fig_variables():
     ys = [60, 92, 124, 156]
     def pyr(c):
         return [[c - 45 + 30 * i for i in range(4)], [c - 30 + 30 * i for i in range(3)], [c - 15, c + 15], [c]]
-    # à gauche : une variable fausse, des liens bien faits
-    xs = pyr(120); false = {(0, 3), (1, 2), (2, 1), (3, 0)}
-    soft, red, nodes = [], [], []
-    for r in range(1, 4):
-        for i, x in enumerate(xs[r]):
-            for pi in (i, i + 1):
-                px, py = xs[r - 1][pi], ys[r - 1]
-                if (r, i) in false and (r - 1, pi) in false:
-                    red.append(L(px, py, x, ys[r], 'ln ln-mal w2'))
-                else:
-                    soft.append(L(px, py, x, ys[r], 'ln ln-soft'))
-    for r in range(4):
-        for i, x in enumerate(xs[r]):
-            rad = 6.5 if r == 0 else 5.5
-            if (r, i) in false:
-                nodes.append(bad(x, ys[r], rad))
-            else:
-                nodes.append(C(x, ys[r], rad, ('f-ink' if r == 0 else 'f-bien') + ' halo'))
-    parts = soft + red + nodes
-    # à droite : des variables justes, mais mal reliées (les idées ne se forment pas)
-    xs = pyr(266); gl, gn = [], []
-    for r in range(1, 4):
-        for i, x in enumerate(xs[r]):
-            for pi in (i, i + 1):
-                gl.append(L(xs[r - 1][pi], ys[r - 1], x, ys[r], 'ln ln-soft dash-s off'))
-            gn.append(C(x, ys[r], 5.5, 'f-panel ln ln-soft dash-s'))
-    parts += gl + gn + [C(x, ys[0], 6.5, 'f-ink halo') for x in xs[0]]
+    parts = []
+    # à gauche : une variable fausse, des liens bien faits ; à droite : des variables justes, des liens mal faits
+    for c, fausses, bien_relie in ((120, {3}, True), (266, set(), False)):
+        xs = pyr(c)
+        # une idée est fausse dès qu'elle part d'une variable fausse ou d'un lien mal fait
+        faux = {(0, i) for i in fausses}
+        for r in range(1, 4):
+            for i in range(len(xs[r])):
+                if not bien_relie or (r - 1, i) in faux or (r - 1, i + 1) in faux:
+                    faux.add((r, i))
+        for r in range(1, 4):
+            for i, x in enumerate(xs[r]):
+                for pi in (i, i + 1):
+                    parts.append(L(xs[r - 1][pi], ys[r - 1], x, ys[r], 'ln ln-bien' if bien_relie else 'ln ln-mal w2'))
+        for r in range(4):
+            for i, x in enumerate(xs[r]):
+                rad = 6.5 if r == 0 else 5.5
+                parts.append(bad(x, ys[r], rad) if (r, i) in faux else C(x, ys[r], rad, 'f-bien halo'))
+    yl = 207
     parts += [
         T(120, 16, 'Une variable fausse,', 't-b', 'middle'), T(120, 31, 'bien reliée', 't-b', 'middle'),
         T(266, 16, 'Variables justes,', 't-b', 'middle'), T(266, 31, 'mal reliées', 't-b', 'middle'),
         T(58, 64, 'variables', 't-s', 'end'), T(58, 112, 'idées', 't-s', 'end'),
-        T(120, 182, 'conclusion fausse', a='middle'), T(266, 182, "pas d'idée juste", a='middle'),
+        T(120, 181, 'conclusion fausse', a='middle'), T(266, 181, 'conclusion fausse', a='middle'),
+        # légende
+        C(40, yl, 5, 'f-bien'), T(50, yl + 4, 'juste', 't-s'),
+        bad(98, yl, 5), T(108, yl + 4, 'faux', 't-s'),
+        L(148, yl, 168, yl, 'ln ln-bien'), T(175, yl + 4, 'bien relié', 't-s'),
+        L(244, yl, 264, yl, 'ln ln-mal w2'), T(271, yl + 4, 'mal relié', 't-s'),
     ]
-    return figure('fig-variables', 192,
-        "Deux cas. À gauche, quatre variables dont une fausse, bien reliées entre elles : toutes les idées qui "
-        "dépendent de la variable fausse sont fausses, jusqu'à la conclusion. À droite, quatre variables "
-        "justes mais mal reliées : aucune idée juste ne se forme.",
+    return figure('fig-variables', 218,
+        "Deux cas. À gauche, quatre variables dont une fausse, reliées par des liens bien faits, en vert. Toutes "
+        "les idées qui dépendent de la variable fausse sont fausses, en rouge, jusqu'à la conclusion. À droite, "
+        "quatre variables justes, en vert, reliées par des liens mal faits, en rouge. Toutes les idées sont "
+        "fausses, jusqu'à la conclusion.",
         parts,
-        "Relier des variables donne des idées nouvelles, qui peuvent être reliées à leur tour. À gauche, une "
-        "seule variable fausse suffit à fausser toutes les idées qui en dépendent, jusqu'à la conclusion, même "
-        "si les liens sont bien faits. À droite, les variables sont justes, mais elles sont mal reliées, et "
-        "aucune idée juste n'en sort.")
+        "Relier des variables donne des idées nouvelles, qui peuvent être reliées à leur tour. Le vert indique "
+        "ce qui est juste, le rouge ce qui est faux. À gauche, les liens sont bien faits, mais une seule "
+        "variable fausse suffit à fausser toutes les idées qui en dépendent, jusqu'à la conclusion. À droite, "
+        "les variables sont justes, mais elles sont mal reliées, et toutes les idées qui en sortent sont "
+        "fausses.")
 
 # ───────────────────── 2. Intelligence innée, intelligence acquise ─────────────────────
 def fig_innee():
@@ -204,19 +203,22 @@ def fig_cercles():
         C(rx, cy, rr[0], 'ln ln-bien'), C(rx, cy, rr[1], 'ln ln-bien'), C(rx, cy, rr[2], 'ln ln-bien'),
         T(rx, cy - 53, 'le monde', a='middle'), T(rx, cy - 28, 'les autres', a='middle'),
         T(rx, cy + 4, 'moi', 't-b', 'middle'),
-        # le temps pris en compte
-        L(24, yt, 146, yt, 'ln ln-soft dash off'), arrow(153, yt, 0, 7, 'f-soft off'), C(24, yt, 4, 'f-ink'),
-        T(18, yt + 17, 'maintenant'), T(154, yt + 17, 'plus tard', 'off', 'end'),
+        # le temps : dans les deux cas, maintenant et plus tard ; ce qui change, c'est pour qui
+        L(24, yt, 146, yt, 'ln'), arrow(153, yt, 0, 7, 'f-ink'), C(24, yt, 4, 'f-ink'),
+        T(18, yt + 17, 'maintenant'), T(154, yt + 17, 'plus tard', a='end'),
+        T(lx, yt + 37, 'pour moi', 't-b', 'middle'),
         L(192, yt, 314, yt, 'ln'), arrow(321, yt, 0, 7, 'f-ink'), C(192, yt, 4, 'f-ink'),
         T(186, yt + 17, 'maintenant'), T(322, yt + 17, 'plus tard', a='end'),
+        T(rx, yt + 37, "pour moi et ce qui m'entoure", 't-b', 'middle'),
     ]
-    return figure('fig-cercles', 214,
+    return figure('fig-cercles', 236,
         "Deux séries de cercles concentriques, avec la personne au centre. Pour l'intelligence autocentrée, "
-        "seul le centre est pris en compte, à l'instant présent. Pour l'intelligence harmonieuse, les autres, "
-        "le monde et la durée le sont aussi.",
+        "seul le centre est pris en compte. Pour l'intelligence harmonieuse, les autres et le monde le sont "
+        "aussi. Dans les deux cas, une flèche va de maintenant à plus tard, pour la personne seule dans le "
+        "premier, pour elle et ce qui l'entoure dans le second.",
         parts,
-        "Dans les deux cas, la personne cherche son intérêt. Ce qui change, c'est ce qu'elle prend en compte "
-        "pour le trouver.")
+        "Dans les deux cas, la personne cherche son intérêt, pour maintenant comme pour plus tard. Ce qui "
+        "change, c'est ce qu'elle prend en compte pour le trouver.")
 
 # ───────────────────────── 6. Le tort qui revient ─────────────────────────
 def fig_retour():
@@ -239,7 +241,7 @@ def fig_retour():
         C(x, y, 6.5, 'f-ink halo'),
         T(cx - R - 13, cy + 4.5, 'elle', 't-b', 'end'),
         T(118, 60, "le tort qu'elle cause", a='end'),
-        T(246, cy - 10, 'il se répercute'), T(246, cy + 4, 'de proche'), T(246, cy + 18, 'en proche'),
+        T(246, cy - 10, 'il se répercute'), T(246, cy + 4, "d'individu"), T(246, cy + 18, 'en individu'),
         T(118, 170, 'et lui revient', a='end'),
         T(cx, cy - 2, 'un monde', 't-s', 'middle'), T(cx, cy + 12, 'moins bon', 't-s', 'middle'),
     ]
@@ -247,37 +249,63 @@ def fig_retour():
         "Une personne et cinq autres sont disposées en cercle. Le tort qu'elle cause passe de l'une à l'autre "
         "tout autour du cercle, puis lui revient. À l'intérieur du cercle, le monde est devenu moins bon.",
         parts,
-        "Selon moi, le tort qu'une personne cause ne s'arrête pas à ceux qu'il touche. Il se répercute de "
-        "proche en proche dans son environnement et finit par lui revenir. Ce retour n'est ni immédiat ni "
-        "directement visible.")
+        "Selon moi, le tort qu'une personne cause ne s'arrête pas à ceux qu'il touche. Il se répercute "
+        "d'individu en individu dans son environnement et finit par lui revenir.")
 
 # ───────────────────────── 7. Le bien-être dans le temps ─────────────────────────
 def fig_courbes():
-    y0 = 150
-    up = 'M120 132 Q 215 120 326 50'; lo = 'Q 215 140 120 132'
-    parts = [
-        L(22, 226, 22, 16, 'ln ln-soft'), arrow(22, 10, -90, 7, 'f-soft'),
-        L(22, 226, 328, 226, 'ln ln-soft'), arrow(334, 226, 0, 7, 'f-soft'),
-        T(30, 20, 'bien-être', 't-ax'), T(330, 242, 'temps', 't-ax', 'end'),
-        L(22, y0, 330, y0, 'ln ln-soft dots'), T(30, y0 + 15, 'niveau de départ', 't-s'),
-        P(f'{up} L 326 142 {lo} Z', 'tint-bien'),
-        P('M22 150 C 46 70 76 60 100 70 S 205 176 326 204', 'ln ln-mal w2'),
-        P('M22 150 Q 70 144 120 132', 'ln ln-bien w2'),
-        P(up, 'ln ln-bien w2 dash'), P('M120 132 Q 215 140 326 142', 'ln ln-bien w2 dash'),
-        C(22, y0, 4, 'f-ink halo'),
-        T(84, 52, 'autocentrée', 't-b t-mal', 'middle'),
-        T(326, 104, 'harmonieuse', 't-b t-bien', 'end'),
-        T(326, 38, 'si beaucoup font de même', 't-s', 'end'),
-        T(326, 130, 'si peu font de même', 't-s', 'end'),
+    y0, yb, w = 118, 174, 86                 # niveau de départ, bas des axes, largeur d'un graphique
+    cas = [  # (bord gauche, courbe du bien-être, courbe de l'harmonie de l'environnement), en écarts au départ
+        (16,  [(12, -38), (28, -44), (44, -41), (66, -36), (w, -33)], [(30, 2), (58, 22), (w, 42)]),
+        (128, [(30, 2), (60, 12), (w, 20)],                           [(30, 4), (58, 20), (w, 37)]),
+        (240, [(34, -2), (58, -24), (w, -56)],                        [(34, -1), (60, -18), (w, -43)]),
     ]
-    return figure('fig-courbes', 246,
-        "Évolution du bien-être d'une personne dans le temps. Avec l'intelligence autocentrée, il monte vite "
-        "puis retombe sous le niveau de départ. Avec l'intelligence harmonieuse, il monte moins vite, puis "
-        "monte beaucoup si beaucoup de personnes font de même, ou très peu si peu le font.",
+    def courbe(xa, pts):
+        d = f'M{xa} {y0}'
+        if len(pts) == 5:                     # deux arcs enchaînés
+            a, b, c, e, f = pts
+            return d + (f' C {xa+a[0]} {y0+a[1]} {xa+b[0]} {y0+b[1]} {xa+c[0]} {y0+c[1]}'
+                        f' S {xa+e[0]} {y0+e[1]} {xa+f[0]} {y0+f[1]}')
+        a, b, c = pts
+        return d + f' C {xa+a[0]} {y0+a[1]} {xa+b[0]} {y0+b[1]} {xa+c[0]} {y0+c[1]}'
+    parts = []
+    for xa, bien, env in cas:
+        parts += [
+            L(xa, yb, xa, 58, 'ln ln-soft'), arrow(xa, 52, -90, 6.5, 'f-soft'),
+            L(xa, yb, xa + w + 1, yb, 'ln ln-soft'), arrow(xa + w + 7, yb, 0, 6.5, 'f-soft'),
+            P(courbe(xa, env) + f' L {xa+w} {y0} Z', 'tint-env'),
+            L(xa, y0, xa + w, y0, 'ln ln-soft dots'),
+            P(courbe(xa, env), 'ln ln-soft'),
+            P(courbe(xa, bien), 'ln w2'),
+            C(xa + w, y0 + env[-1][1], 2.8, 'f-soft'),
+            C(xa + w, y0 + bien[-1][1], 3.6, 'f-ink'),
+            C(xa, y0, 3.6, 'f-ink halo'),
+        ]
+    yl = 205
+    parts += [
+        T(59, 14, 'Intelligence', 't-b t-mal', 'middle'), T(59, 28, 'autocentrée', 't-b t-mal', 'middle'),
+        T(227, 14, 'Intelligence harmonieuse', 't-b t-bien', 'middle'),
+        T(171, 29, 'si peu', 't-s', 'middle'), T(171, 42, 'font de même', 't-s', 'middle'),
+        T(283, 29, 'si beaucoup', 't-s', 'middle'), T(283, 42, 'font de même', 't-s', 'middle'),
+        T(134, y0 - 7, 'niveau de départ', 't-s'),
+        T(333, yb + 15, 'temps', 't-ax', 'end'),
+        # légende
+        L(22, yl, 40, yl, 'ln w2'), C(40, yl, 3.6, 'f-ink'), T(49, yl + 4, 'son bien-être', 't-s'),
+        P(f'M132 {yl-6} H152 V{yl+5} H132 Z', 'tint-env'), L(132, yl - 6, 152, yl - 6, 'ln ln-soft'),
+        T(159, yl + 4, "l'harmonie de son environnement", 't-s'),
+    ]
+    return figure('fig-courbes', 216,
+        "Trois graphiques côte à côte montrent, à partir d'un même niveau de départ, l'évolution dans le temps "
+        "du bien-être d'une personne et de l'harmonie de son environnement. Avec l'intelligence autocentrée, "
+        "son bien-être monte et l'harmonie de son environnement baisse. Avec l'intelligence harmonieuse, si peu "
+        "de personnes font de même, les deux baissent, et son bien-être finit plus bas que celui de la personne "
+        "autocentrée. Si beaucoup font de même, les deux montent, plus haut que dans les autres cas.",
         parts,
-        "L'intelligence autocentrée fait du bien tout de suite, puis le bien-être retombe à mesure que "
-        "l'environnement se dégrade. L'intelligence harmonieuse avance moins vite, et son résultat dépend du "
-        "nombre de personnes qui font de même.")
+        "Avec une intelligence autocentrée, le bien-être de la personne monte pendant que l'harmonie de son "
+        "environnement baisse. Avec une intelligence harmonieuse, tout dépend du nombre de personnes qui font "
+        "de même. Si elles sont peu nombreuses, la personne se retrouve plus bas que si elle avait une "
+        "intelligence autocentrée. Si elles sont nombreuses, son bien-être et l'harmonie de son environnement "
+        "montent ensemble.")
 
 # ───────────────────────── 8. La bifurcation de l'enfance ─────────────────────────
 def fig_enfance():
@@ -374,54 +402,73 @@ def fig_champ():
 
 # ───────────────────────── 11. Un désir tient par ses liens ─────────────────────────
 def fig_liens():
-    y = 78
-    parts = []
-    for c, vivant in ((92, True), (258, False)):
-        ox, dx = c - 42, c + 38
-        for oy in (y - 32, y, y + 32):
-            parts.append(L(ox, oy, dx, y, 'ln' if vivant else 'ln ln-soft dash-s off'))
-        for oy in (y - 32, y, y + 32):
-            parts.append(C(ox, oy, 5, 'f-ink halo' if vivant else 'f-panel ln ln-soft dash-s'))
-        parts.append(C(dx, y, 7.5, 'f-ink halo' if vivant else 'f-panel ln ln-soft dash-s'))
-    parts += [
-        L(151, y, 165, y, 'ln ln-soft'), arrow(172, y, 0, 7, 'f-soft'),
-        T(50, 28, "d'autres désirs", 't-s', 'middle'), T(130, 58, 'ce désir', 't-b', 'middle'),
-        T(216, 28, "ils s'estompent", 't-s', 'middle'), T(296, 58, 'il disparaît', 't-b', 'middle'),
+    xs, xd = 46, 128                          # les autres désirs à gauche, le désir qui en dépend à droite
+    ys = [50, 102, 154, 206]
+    etats = [  # (nombre de désirs encore reliés, ce qu'il en reste, état du désir, remplissage)
+        (3, 'relié à trois désirs', 'il est intense', 'f-ink halo'),
+        (2, 'relié à deux désirs', 'il est moins intense', 'f-ink op-2 ln ln-soft'),
+        (1, 'relié à un seul désir', 'il est faible', 'f-ink op-3 ln ln-soft'),
+        (0, 'relié à aucun désir', 'il disparaît', 'f-blanc ln ln-soft dash-s'),
     ]
-    return figure('fig-liens', 128,
-        "À gauche, un désir est relié à trois autres désirs. À droite, ces trois désirs se sont estompés, les "
-        "liens ont disparu, et le désir disparaît à son tour.",
+    parts = [T(xs, 16, "d'autres désirs", 't-s', 'middle'), T(xd, 16, 'ce désir', 't-b', 'middle')]
+    for i, (reste, t1, t2, cls) in enumerate(etats):
+        y = ys[i]
+        srcs = [y - 17, y, y + 17]
+        for k, oy in enumerate(srcs):
+            vivant = k < reste
+            d = math.hypot(xd - xs, y - oy); k2 = (d - 8) / d
+            parts.append(L(xs, oy, xs + (xd - xs) * k2, oy + (y - oy) * k2, 'ln' if vivant else 'ln ln-soft dash-s off'))
+        for k, oy in enumerate(srcs):
+            parts.append(C(xs, oy, 4.5, 'f-ink halo' if k < reste else 'f-panel ln ln-soft dash-s'))
+        parts.append(C(xd, y, 8, cls))
+        parts += [T(xd + 24, y - 3, t1), T(xd + 24, y + 12, t2, 't-b')]
+        if i < 3:
+            parts += [L(xd, y + 14, xd, ys[i + 1] - 19, 'ln ln-soft'), arrow(xd, ys[i + 1] - 13, 90, 6.5, 'f-soft')]
+    return figure('fig-liens', 234,
+        "Quatre étapes, de haut en bas. Un désir relié à trois autres désirs est intense. Lorsqu'il n'est plus "
+        "relié qu'à deux, puis à un seul, il s'affaiblit. Lorsque plus aucun désir n'est relié à lui, il "
+        "disparaît.",
         parts,
-        "Selon moi, un désir existe parce qu'il est relié à d'autres désirs. Si ceux-ci s'estompent, plus aucun "
-        "chemin émotionnel ne mène à lui, et il finit par disparaître à son tour.")
+        "Selon moi, un désir existe parce qu'il est relié à d'autres désirs. À mesure que ceux-ci s'estompent, "
+        "il perd de son intensité. Lorsqu'il n'en reste aucun, plus aucun chemin émotionnel ne mène à lui, et "
+        "il disparaît à son tour.")
 
 # ───────────────────────── 12. Changer de direction ─────────────────────────
 def fig_direction():
-    anciens = [(158, 34), (174, 22), (182, 40)]
-    sombres = [(132, 88), (104, 132), (84, 176)]
-    neufs = [(208, 88), (236, 132), (256, 176)]
+    anciens = [(154, 55), (172, 46), (188, 59)]
+    possibles = [(82, 60), (106, 42), (100, 80), (238, 42), (260, 62), (242, 80), (170, 88)]
+    sombres = [(126, 86), (100, 130), (80, 174)]
+    neufs = [(214, 86), (240, 130), (260, 174)]
     ang = math.degrees(math.atan2(44, 20))
     parts = [
-        P('M160 42 L132 88 L104 132 L84 176', 'ln ln-mal dash off'),
-        P('M180 44 L208 88 L236 132 L256 176 L260.5 186', 'ln ln-bien w2'), arrow(264, 193.5, ang, 8.5, 'f-bien'),
+        '<ellipse cx="170" cy="64" rx="112" ry="38" class="tint-ink"/>',
+        '<ellipse cx="170" cy="64" rx="112" ry="38" class="ln ln-soft dash"/>',
+        P('M158 60 L126 86 L100 130 L80 174', 'ln ln-mal dash off'),
+        P('M184 62 L214 86 L240 130 L260 174 L264.5 184', 'ln ln-bien w2'), arrow(268, 191.5, ang, 8.5, 'f-bien'),
     ]
+    parts += [C(x, y, 4, 'f-panel ln') for x, y in possibles]
     parts += [C(x, y, 5.5, 'f-mal halo off') for x, y in sombres]
     parts += [C(x, y, 5.5, 'f-bien halo') for x, y in neufs]
     parts += [C(x, y, 5.5, 'f-ink halo') for x, y in anciens]
     parts += [
-        T(200, 28, 'désirs plus anciens,'), T(200, 42, 'qui étaient sains'),
-        T(132, 66, 'ancien chemin', 't-s', 'end'), T(208, 66, 'nouveau chemin', 't-s'),
-        T(84, 208, 'désirs sombres', 't-b', 'middle'),
-        T(84, 223, 'moins entretenus,', 't-s', 'middle'), T(84, 237, "ils s'effaceraient", 't-s', 'middle'),
-        T(258, 208, 'nouveaux désirs', 't-b', 'middle'), T(258, 223, 'plus sains', 't-s', 'middle'),
+        T(170, 15, 'désirs plus anciens, qui étaient sains', a='middle'),
+        T(170, 121, 'champ des possibles', 't-s', 'middle'),
+        T(97, 114, 'ancien chemin', 't-s', 'end'), T(243, 114, 'nouveau chemin', 't-s'),
+        T(80, 206, 'désirs sombres', 't-b', 'middle'),
+        T(80, 221, 'moins entretenus,', 't-s', 'middle'), T(80, 235, "ils s'effaceraient", 't-s', 'middle'),
+        T(262, 208, 'nouveaux désirs', 't-b', 'middle'), T(262, 223, 'plus sains', 't-s', 'middle'),
+        C(84, 258, 4, 'f-panel ln'), T(94, 262, 'déjà relié, pas encore découvert', 't-s'),
     ]
-    return figure('fig-direction', 246,
-        "À partir de désirs plus anciens, qui étaient sains, deux chemins. L'ancien chemin, en pointillés et "
-        "estompé, mène à des désirs sombres qui s'effacent. Le nouveau chemin, en trait plein, mène à de "
-        "nouveaux désirs, plus sains.",
+    return figure('fig-direction', 272,
+        "En haut, des désirs plus anciens, qui étaient sains, entourés de leur champ des possibles, où figurent "
+        "des choses déjà reliées mais pas encore découvertes. Deux chemins en partent. L'ancien chemin, en "
+        "pointillés et estompé, mène à des désirs sombres qui s'effacent. Le nouveau chemin, en trait plein, "
+        "mène à de nouveaux désirs, plus sains.",
         parts,
-        "Il ne s'agirait pas de revenir en arrière. Un nouveau chemin partirait de désirs plus anciens, qui "
-        "étaient sains, pendant que les désirs sombres, de moins en moins entretenus, s'effaceraient.")
+        "Il ne s'agirait pas de revenir en arrière. Les désirs plus anciens, qui étaient sains, ouvrent "
+        "un champ des possibles. L'ancien chemin en était parti et a mené à des désirs sombres. Un "
+        "nouveau chemin en repartirait dans une autre direction, pendant que les désirs sombres, de moins en "
+        "moins entretenus, s'effaceraient.")
 
 # ───────────────────────── Insertion dans la page ─────────────────────────
 PLACES = [  # (repère de fin de paragraphe, figure)
@@ -429,12 +476,12 @@ PLACES = [  # (repère de fin de paragraphe, figure)
     ("de ce qu'elle pourrait être.", fig_innee),
     ("nuire aux autres ou à son environnement.", fig_portee),
     ("en pensant protéger les autres.", fig_croire),
-    ("sans tenir compte des dégâts que cela cause autour d'elle.", fig_cercles),
-    ("je retrouve ici la même logique de court terme.", fig_retour),
+    ("et non de celui de son environnement.", fig_cercles),
+    ("il lui est facile de ne pas en tenir compte.", fig_retour),
     ("plus le degré d'harmonie du monde sera élevé.", fig_courbes),
     ("ce sont ceux qui ne baissent pas les bras qui gardent une intelligence harmonieuse.", fig_enfance),
     ("devenue capable d'aimer une activité à laquelle rien ne la reliait au départ.", fig_chaine),
-    ("cela devient l'un de ses désirs.", fig_champ),
+    ("des choses qui lui plaisent et qu'elle a envie d'essayer.", fig_champ),
     ("et il finit par disparaître à son tour.", fig_liens),
     ("Cela vaudrait pour la pornographie comme pour le reste de la vie.", fig_direction),
 ]

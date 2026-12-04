@@ -31,13 +31,17 @@ strong { font-weight:600; }
 .pair h3 { margin:0 0 1mm; font-size:16pt; font-weight:600; }
 .pair p { margin:0; font-size:14.5pt; line-height:1.45; }
 .closing { break-inside: auto; }
+.sources { margin-top: 12mm; font-size: 13pt; line-height: 1.4; break-inside: avoid; }
+.sources h2 { margin: 0 0 2.5mm; font-size: 13pt; font-weight: 600; letter-spacing: 0; }
+.sources p { margin: 0 0 1.8mm; }
+.sources .nb { white-space: nowrap; }
 '''
 
 PRINT_FIG = '''
 /* Schémas : réglages propres à l'impression */
 .fig { margin: 5mm 0 6mm; padding: 5mm 5mm 4.5mm; border-radius: 1.5mm; break-inside: avoid; }
 .fig svg { max-width: %smm; }
-figcaption { margin-top: 3.5mm; font-size: 13pt; line-height: 1.4; }
+figcaption { margin-top: 3.5mm; font-size: 14.5pt; line-height: 1.4; }
 '''
 
 def figures():
