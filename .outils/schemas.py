@@ -145,7 +145,7 @@ def fig_enfance():
         T(240, 24, "L'enfant", 't-b', 'end'), T(240, 38, "s'attend à un monde juste", 't-s', 'end'),
         T(240, 82, 'Il constate que le monde', 't-s', 'end'), T(240, 96, "n'est pas juste.", 't-s', 'end'),
         T(85, 204, 'Intelligence autocentrée', 't-b t-mal', 'middle'),
-        T(85, 220, "penser d'abord à soi", 't-s', 'middle'), T(85, 234, 'paraît plus pertinent', 't-s', 'middle'),
+        T(85, 220, "penser d'abord à soi", 't-s', 'middle'), T(85, 234, 'paraît le plus logique', 't-s', 'middle'),
         T(x, 204, 'Intelligence harmonieuse', 't-b t-bien', 'middle'),
         T(x, 220, 'ne pas baisser les bras,', 't-s', 'middle'), T(x, 234, 'agir pour un monde juste', 't-s', 'middle'),
     ]
