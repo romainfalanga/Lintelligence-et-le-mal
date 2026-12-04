@@ -163,13 +163,6 @@ figcaption {
 
 /* ── Fin des schémas ── */
 
-/* ── Sources ── */
-
-.sources { font-size: 0.86em; line-height: 1.45; }
-.sources h2 { margin: 0 0 0.6rem; font-size: 1em; letter-spacing: 0; }
-.sources p { margin: 0 0 0.55em; }
-.sources .nb { white-space: nowrap; }
-
 footer {
   margin-top: 3.25rem;
   padding: 1.1rem 0 2.5rem;

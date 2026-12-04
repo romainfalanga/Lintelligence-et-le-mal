@@ -26,16 +26,15 @@ contrôle ne juge pas la lisibilité.
 Conventions : dessin sur 340 unités de large ; le vert et le rouge sont toujours doublés
 d'un autre signe (croix, trait plein ou pointillé, position, libellé), parce qu'ils se
 distinguent mal pour une partie des lecteurs ; les pointillés désignent ce qui n'est pas
-réel, pas pris en compte ou en train de s'effacer ; les phrases vont dans la légende,
-pas dans le dessin ; libellés et légendes sont en romain, parce que l'italique se lit mal
-à cette taille.
+réel, pas pris en compte ou en train de s'effacer ; pas de phrase dans le dessin ni de
+légende dessous, le texte voisin explique le schéma (la description complète est dans
+`aria-label`) ; libellés en romain, l'italique se lit mal à cette taille.
 
 ## PDF
 
     python3 .outils/pdf/tune.py       # met en page et écrit L-intelligence-et-le-mal.pdf à côté du dépôt
 
-`build.py` fabrique une version imprimable de la page (même texte, mêmes schémas, mêmes
-sources en fin de texte, corps en 16 pt) et `pdf.js` en tire le PDF. Un schéma ne se
+`build.py` fabrique une version imprimable de la page (même texte, mêmes schémas, corps en 16 pt) et `pdf.js` en tire le PDF. Un schéma ne se
 coupe pas entre deux pages : quand il ne tient pas en bas d'une page, il laisse un
 blanc. `tune.py` compare donc plusieurs mises en page et garde celle qui laisse le moins
 de blanc. Il peut réduire un peu un schéma, ou le placer un paragraphe plus haut ou plus

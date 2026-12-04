@@ -25,17 +25,11 @@ FAISCEAU = int(os.environ.get("FAISCEAU", 12))   # nombre de mises en page gard�
 # Décalages admis par schéma (en paragraphes ; + = plus bas, − = plus haut) et ce que chacun « coûte ».
 PLACES_ADMISES = {
     'fig-variables':     {1: 3},
-    'fig-innee-acquise': {1: 3},
     'fig-portee':        {1: 3, 2: 3},
-    'fig-croire':        {1: 3, -1: 3},
-    'fig-cercles':       {-1: 5},
-    'fig-retour':        {},
-    'fig-courbes':       {-1: 3},
     'fig-enfance':       {-1: 8},
     'fig-chaine':        {1: 3, -1: 3},
     'fig-champ':         {1: 3},
     'fig-liens':         {},
-    'fig-direction':     {1: 3},
 }
 
 DAEMON = subprocess.Popen(['node', os.path.join(HERE, 'pdfd.js')], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
