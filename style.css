@@ -97,12 +97,8 @@ h1 {
 }
 h1 em { color: var(--mal); font-weight: 400; }
 
-.byline {
-  margin: 0.6rem 0 0;
-  text-align: center;
-  font-style: italic;
-  color: var(--ink-2);
-}
+/* La signature sous le titre ne sert qu'au PDF : sur le site, le nom est dans la barre du haut. */
+.byline { display: none; }
 
 .lede {
   margin: 1.5rem 0 0;
