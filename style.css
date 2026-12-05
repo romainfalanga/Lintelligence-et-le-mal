@@ -18,7 +18,7 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--serif);
-  font-size: clamp(1.125rem, 0.5vw + 1rem, 1.3125rem);
+  font-size: clamp(1.0625rem, 0.25vw + 1rem, 1.125rem);
   line-height: 1.6;
   font-optical-sizing: auto;
   text-rendering: optimizeLegibility;
@@ -70,7 +70,15 @@ body {
 .brand:focus-visible, .menu a:focus-visible, .menu-btn:focus-visible { outline: 2px solid var(--bien); outline-offset: 2px; }
 
 @media (max-width: 61.99rem) {
-  .top-in { flex-wrap: wrap; }
+  .top-in {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: 3.25rem auto;
+    align-items: center;
+    gap: 0 1rem;
+    min-height: 0;
+  }
+  .menu { grid-column: 1 / -1; }
   .menu .court { display: none; }
   .menu .long { display: inline; }
   .menu { flex-direction: column; flex-wrap: nowrap; gap: 0; width: 100%; padding-bottom: 0.6rem; }
