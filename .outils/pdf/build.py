@@ -23,6 +23,8 @@ section:first-child { margin-top: 0; }
 h2 { margin:0 0 3.5mm; font-size:23.5pt; font-weight:600; line-height:1.15; letter-spacing:-0.01em; break-after:avoid; }
 h2 .n { color:var(--mal); font-weight:400; margin-right:0.15em; }
 h3.sub { margin:6.5mm 0 2mm; font-size:18.5pt; font-weight:600; line-height:1.2; break-after:avoid; }
+h4.sub2 { margin:5mm 0 1.6mm; font-size:16pt; font-weight:600; line-height:1.25; break-after:avoid; }
+.sub .n, .sub2 .n { color:var(--ink-2); font-weight:400; margin-right:0.2em; }
 .bien-t { color:var(--bien); } .mal-t { color:var(--mal); }
 p { margin:0 0 2.8mm; orphans:3; widows:3; text-align: left; hyphens: manual; }
 strong { font-weight:600; }

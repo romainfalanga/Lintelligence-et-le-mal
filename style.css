@@ -100,6 +100,13 @@ strong { font-weight: 600; }
   font-weight: 600;
   line-height: 1.2;
 }
+.sub2 {
+  margin: 1.6rem 0 0.55rem;
+  font-size: 1.12em;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.sub .n, .sub2 .n { color: var(--ink-2); font-weight: 400; margin-right: 0.2em; }
 .bien-t { color: var(--bien); }
 .mal-t { color: var(--mal); }
 
