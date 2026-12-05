@@ -24,7 +24,7 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-.masthead, main, footer {
+.masthead, main {
   width: min(100% - 2.5rem, 40rem);
   margin-inline: auto;
 }
@@ -219,14 +219,7 @@ figcaption {
 
 /* ── Fin des schémas ── */
 
-footer {
-  margin-top: 3.25rem;
-  padding: 1.1rem 0 2.5rem;
-  border-top: 1px solid var(--rule);
-  font-size: 0.86em;
-  font-style: italic;
-  color: var(--ink-2);
-}
+main { padding-bottom: 4rem; }
 
 ::selection { background: var(--ink); color: var(--paper); }
 

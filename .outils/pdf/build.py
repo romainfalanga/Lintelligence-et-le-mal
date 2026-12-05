@@ -90,7 +90,7 @@ def avancer(body, fid):
 
 def corps():
     s = open(SITE + '/index.html', encoding='utf-8').read()
-    return s[s.index('<header class="masthead">'):s.index('<footer>')]
+    return s[s.index('<header class="masthead">'):s.index('</main>') + len('</main>')]
 
 def make(widths=None, moves=None):
     body = corps()
@@ -106,7 +106,7 @@ def make(widths=None, moves=None):
     html = ('<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>L\'intelligence et le mal</title>\n'
             '<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&display=swap" rel="stylesheet">\n'
             '<style>' + css + '</style></head><body>\n' + body + '</body></html>')
-    assert 'class="byline"' in html and '<footer>' not in html
+    assert 'class="byline"' in html and '<script' not in html
     open(os.path.join(HERE, 'print.html'), 'w', encoding='utf-8').write(html)
     return html
 
