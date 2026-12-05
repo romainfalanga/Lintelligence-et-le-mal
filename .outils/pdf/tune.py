@@ -24,7 +24,7 @@ FAISCEAU = int(os.environ.get("FAISCEAU", 12))   # nombre de mises en page gard�
 
 # Décalages admis par schéma (en paragraphes ; + = plus bas, − = plus haut) et ce que chacun « coûte ».
 PLACES_ADMISES = {
-    'fig-variables':     {1: 3},
+    'fig-variables':     {},
     'fig-portee':        {1: 3, 2: 3},
     'fig-enfance':       {-1: 8},
     'fig-chaine':        {1: 3, -1: 3},
