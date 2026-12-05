@@ -29,6 +29,59 @@ body {
   margin-inline: auto;
 }
 
+/* ── Barre du haut et sommaire ── */
+
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.86em;
+  line-height: 1.3;
+}
+.top-in {
+  width: min(100% - 2.5rem, 68rem);
+  margin-inline: auto;
+  min-height: 3.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+.brand { font-weight: 600; font-size: 1.1em; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.menu { list-style: none; margin: 0; padding: 0; display: flex; gap: 0.35rem 1.4rem; flex-wrap: wrap; }
+.menu a { color: var(--ink-2); text-decoration: none; display: block; padding: 0.35rem 0; }
+.menu a .n { color: var(--mal); margin-right: 0.15em; }
+.menu a:hover, .menu a[aria-current] { color: var(--ink); }
+.menu a[aria-current] { box-shadow: inset 0 -2px 0 var(--mal); }
+.menu .long { display: none; }
+.menu-btn {
+  display: none;
+  font: inherit;
+  color: var(--ink);
+  background: none;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 0.45rem 0.85rem;
+  min-height: 2.5rem;
+  cursor: pointer;
+}
+.brand:focus-visible, .menu a:focus-visible, .menu-btn:focus-visible { outline: 2px solid var(--bien); outline-offset: 2px; }
+
+@media (max-width: 61.99rem) {
+  .top-in { flex-wrap: wrap; }
+  .menu .court { display: none; }
+  .menu .long { display: inline; }
+  .menu { flex-direction: column; flex-wrap: nowrap; gap: 0; width: 100%; padding-bottom: 0.6rem; }
+  .menu a { padding: 0.7rem 0; border-top: 1px solid var(--rule); }
+  .menu a[aria-current] { box-shadow: none; font-weight: 600; }
+  .js .menu-btn { display: block; }
+  .js .menu { display: none; }
+  .js .top.open .menu { display: flex; }
+  .js .top.open { max-height: 100dvh; overflow-y: auto; }
+}
+
 /* ── En-tête ── */
 
 .masthead { padding-top: clamp(2rem, 7vh, 4rem); }
@@ -59,7 +112,7 @@ h1 em { color: var(--mal); font-weight: 400; }
 
 /* ── Sections ── */
 
-section { margin-top: 3.25rem; scroll-margin-top: 1rem; }
+section { margin-top: 3.25rem; scroll-margin-top: 4.5rem; }
 
 h2 {
   margin: 0 0 1.1rem;
